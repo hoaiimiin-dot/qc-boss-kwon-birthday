@@ -10,7 +10,6 @@ import { audioManager } from '../audio/AudioManager';
 interface InteractiveChoiceSceneProps {
   sceneNumber: 2 | 4;
   prompt: BilingualText;
-  subtitleBadge?: BilingualText;
   choices: ChoiceOption[];
   closingBanner: BilingualText;
   onComplete: () => void;
@@ -20,7 +19,6 @@ interface InteractiveChoiceSceneProps {
 export const InteractiveChoiceScene: React.FC<InteractiveChoiceSceneProps> = ({
   sceneNumber,
   prompt,
-  subtitleBadge,
   choices,
   closingBanner,
   onComplete,
@@ -205,14 +203,9 @@ export const InteractiveChoiceScene: React.FC<InteractiveChoiceSceneProps> = ({
     <div className="w-full flex flex-col items-center gap-4">
       {/* Header Badge */}
       <div className="text-center">
-        <div className="inline-block px-3 py-1 rounded-full bg-[#ffd166] border-2 border-[#2b2d42] text-xs font-extrabold mb-2">
-          🎮 THE IMPOSSIBLE CHOICE SYSTEM • SCENE 0{sceneNumber}
+        <div className="inline-block px-3 py-1 rounded-full bg-[#ffd166] border-2 border-[#2b2d42] text-xs font-extrabold mb-1">
+          📋 QC DAILY MISSION • SCENE 0{sceneNumber}
         </div>
-        {subtitleBadge && (
-          <div className="text-xs font-bold text-[#ff6b6b]">
-            {subtitleBadge.vi} / {subtitleBadge.kr}
-          </div>
-        )}
       </div>
 
       {/* Main Stage */}

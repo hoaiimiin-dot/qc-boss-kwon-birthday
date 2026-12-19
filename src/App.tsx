@@ -77,7 +77,6 @@ export function App() {
               <InteractiveChoiceScene
                 sceneNumber={2}
                 prompt={SCENE_02_DATA.greeting}
-                subtitleBadge={SCENE_02_DATA.systemRule}
                 choices={SCENE_02_DATA.choices}
                 closingBanner={SCENE_02_DATA.closingBanner}
                 onComplete={() => goToScene(3)}

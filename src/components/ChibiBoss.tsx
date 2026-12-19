@@ -39,47 +39,60 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
       style={{ width: size, height: size }}
     >
       <svg viewBox="0 0 200 210" className="w-full h-full overflow-visible drop-shadow-md">
+        <defs>
+          {/* Cream-white micro-dot shirt pattern inspired by Boss Kwon's meme photo */}
+          <pattern id="kwonShirtDots" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#fdfbf7" />
+            <circle cx="3" cy="3" r="0.9" fill="#cbd5e1" />
+            <circle cx="7" cy="7" r="0.9" fill="#cbd5e1" />
+          </pattern>
+        </defs>
+
         {/* Soft shadow */}
         <ellipse cx="100" cy="198" rx="48" ry="9" fill="#2b2d42" opacity="0.14" />
 
-        {/* Body / Suit */}
+        {/* Body / Cream-white patterned dress shirt */}
         <g>
-          {/* Jacket / Shirt */}
           <path
             d="M58 142 C58 124, 142 124, 142 142 L148 188 C148 193, 140 196, 100 196 C60 196, 52 193, 52 188 Z"
-            fill={isNewEmployee ? '#93c5fd' : '#334155'}
+            fill="url(#kwonShirtDots)"
             stroke="#2b2d42"
             strokeWidth="4"
           />
-          {/* White shirt V-neck */}
+          {/* Shirt Collar */}
           <polygon
-            points="84,132 116,132 100,172"
+            points="84,132 100,148 92,152 78,136"
             fill="#ffffff"
-            stroke="#2b2d42"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-          {/* Tie */}
-          <polygon
-            points="96,138 104,138 107,168 100,178 93,168"
-            fill={isNewEmployee ? '#ffd166' : '#2ec4b6'}
             stroke="#2b2d42"
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          {/* Name Tag */}
+          <polygon
+            points="116,132 100,148 108,152 122,136"
+            fill="#ffffff"
+            stroke="#2b2d42"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          {/* Center shirt placket */}
+          <line x1="100" y1="148" x2="100" y2="195" stroke="#cbd5e1" strokeWidth="2" />
+          <circle cx="100" cy="158" r="1.8" fill="#64748b" />
+          <circle cx="100" cy="172" r="1.8" fill="#64748b" />
+          <circle cx="100" cy="186" r="1.8" fill="#64748b" />
+
+          {/* Name / Role Badge */}
           <rect
-            x="114"
+            x="113"
             y="152"
-            width="24"
+            width="27"
             height="14"
-            rx="3"
-            fill="#fffdf7"
+            rx="4"
+            fill={isNewEmployee ? '#ffd166' : '#2ec4b6'}
             stroke="#2b2d42"
             strokeWidth="2"
           />
           <text
-            x="126"
+            x="126.5"
             y="162"
             textAnchor="middle"
             fontSize="7"
@@ -90,7 +103,7 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
           </text>
         </g>
 
-        {/* Left Arm */}
+        {/* Left Arm (rolled sleeve + silver watch) */}
         <motion.g
           animate={
             isPanicking
@@ -104,10 +117,22 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
         >
           <path
             d="M58 142 C42 146, 36 165, 44 175 C49 180, 58 176, 60 168"
-            fill={isNewEmployee ? '#93c5fd' : '#334155'}
+            fill="url(#kwonShirtDots)"
             stroke="#2b2d42"
             strokeWidth="4"
             strokeLinecap="round"
+          />
+          {/* Silver Watch */}
+          <rect
+            x="40"
+            y="161"
+            width="12"
+            height="6"
+            rx="2"
+            fill="#cbd5e1"
+            stroke="#2b2d42"
+            strokeWidth="2"
+            transform="rotate(-20 46 164)"
           />
           <circle cx="47" cy="173" r="8" fill="#ffe5d9" stroke="#2b2d42" strokeWidth="3" />
         </motion.g>
@@ -128,7 +153,7 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
         >
           <path
             d="M142 142 C158 146, 164 165, 156 175 C151 180, 142 176, 140 168"
-            fill={isNewEmployee ? '#93c5fd' : '#334155'}
+            fill="url(#kwonShirtDots)"
             stroke="#2b2d42"
             strokeWidth="4"
             strokeLinecap="round"
@@ -175,68 +200,65 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
           strokeWidth="4"
         />
 
-        {/* Hair (Cute Korean Chibi neat side-part) */}
+        {/* Hair (Short swept-up Korean style matching the meme photo) */}
         <path
-          d="M44 76 C40 42, 68 20, 102 22 C136 22, 160 44, 156 76 C148 56, 134 48, 114 52 C104 54, 96 44, 86 52 C70 58, 56 56, 44 76 Z"
+          d="M46 72 C42 44, 60 22, 98 20 C134 18, 158 40, 154 72 C146 54, 134 40, 108 38 C86 36, 70 42, 58 50 C52 56, 48 64, 46 72 Z"
           fill="#2b2d42"
           stroke="#2b2d42"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
-        {/* Cute hair highlight */}
+        {/* Subtle hair strands */}
         <path
-          d="M72 34 C84 29, 98 29, 108 33"
+          d="M78 27 C88 23, 102 23, 114 27"
           fill="none"
           stroke="#64748b"
-          strokeWidth="3"
+          strokeWidth="2.8"
           strokeLinecap="round"
         />
 
-        {/* Cheeks */}
-        <ellipse cx="66" cy="98" rx="9" ry="5" fill="#ff9ebb" opacity="0.55" />
-        <ellipse cx="134" cy="98" rx="9" ry="5" fill="#ff9ebb" opacity="0.55" />
+        {/* Cute Rosy Cheeks with Meme Blush Lines (///) */}
+        <ellipse cx="64" cy="100" rx="11" ry="6.5" fill="#ff758f" opacity="0.55" />
+        <ellipse cx="136" cy="100" rx="11" ry="6.5" fill="#ff758f" opacity="0.55" />
+        <path d="M58 102 L60 97 M63 102 L65 97 M68 102 L70 97" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" opacity="0.85" />
+        <path d="M131 102 L133 97 M136 102 L138 97 M141 102 L143 97" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" opacity="0.85" />
 
         {/* EYES & EYEBROWS BY EXPRESSION */}
         {expression === 'serious' && (
           <g>
-            {/* Brows */}
-            <path d="M64 72 L84 76" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M136 72 L116 76" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            {/* Eyes */}
-            <circle cx="75" cy="86" r="6.5" fill="#2b2d42" className="chibi-eye" />
-            <circle cx="125" cy="86" r="6.5" fill="#2b2d42" className="chibi-eye" />
+            <path d="M64 72 L84 75" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M136 72 L116 75" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="75" cy="86" r="6" fill="#2b2d42" className="chibi-eye" />
+            <circle cx="125" cy="86" r="6" fill="#2b2d42" className="chibi-eye" />
             <circle cx="73" cy="84" r="2" fill="#fff" />
             <circle cx="123" cy="84" r="2" fill="#fff" />
-            {/* Mouth */}
-            <path d="M92 108 L108 108" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M92 110 L108 110" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
           </g>
         )}
 
         {expression === 'shocked' && (
           <g>
-            <path d="M64 66 Q75 60 84 68" fill="none" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M116 68 Q125 60 136 66" fill="none" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            <circle cx="75" cy="86" r="10" fill="#ffffff" stroke="#2b2d42" strokeWidth="3" />
-            <circle cx="125" cy="86" r="10" fill="#ffffff" stroke="#2b2d42" strokeWidth="3" />
+            <path d="M64 66 Q75 60 84 68" fill="none" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M116 68 Q125 60 136 66" fill="none" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="75" cy="86" r="9" fill="#ffffff" stroke="#2b2d42" strokeWidth="2.8" />
+            <circle cx="125" cy="86" r="9" fill="#ffffff" stroke="#2b2d42" strokeWidth="2.8" />
             <circle cx="75" cy="86" r="3" fill="#2b2d42" />
             <circle cx="125" cy="86" r="3" fill="#2b2d42" />
-            <ellipse cx="100" cy="110" rx="8" ry="10" fill="#ff6b6b" stroke="#2b2d42" strokeWidth="3" />
+            <ellipse cx="100" cy="112" rx="7.5" ry="9" fill="#ff6b6b" stroke="#2b2d42" strokeWidth="2.8" />
           </g>
         )}
 
         {expression === 'stressed' && (
           <g>
-            <path d="M62 70 L84 78" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M138 70 L116 78" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            {/* Spiral/X meme eyes */}
-            <path d="M68 82 L82 92 M82 82 L68 92" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M118 82 L132 92 M132 82 L118 92" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            {/* Wavy screaming mouth */}
+            <path d="M62 70 L84 77" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M138 70 L116 77" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M69 82 L81 91 M81 82 L69 91" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M119 82 L131 91 M131 82 L119 91" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
             <path
-              d="M84 110 Q90 102 96 110 Q102 118 108 110 Q114 102 118 110"
+              d="M84 111 Q90 103 96 111 Q102 119 108 111 Q114 103 118 111"
               fill="none"
               stroke="#2b2d42"
-              strokeWidth="3.2"
+              strokeWidth="3"
               strokeLinecap="round"
             />
           </g>
@@ -246,13 +268,12 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
           <g>
             <path d="M64 71 Q75 66 84 72" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
             <path d="M116 72 Q125 66 136 71" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="75" cy="86" r="7" fill="#2b2d42" className="chibi-eye" />
-            <circle cx="125" cy="86" r="7" fill="#2b2d42" className="chibi-eye" />
-            <circle cx="73" cy="84" r="2.2" fill="#fff" />
-            <circle cx="123" cy="84" r="2.2" fill="#fff" />
-            {/* Nervous crooked smile */}
+            <circle cx="75" cy="86" r="6.5" fill="#2b2d42" className="chibi-eye" />
+            <circle cx="125" cy="86" r="6.5" fill="#2b2d42" className="chibi-eye" />
+            <circle cx="73" cy="84" r="2" fill="#fff" />
+            <circle cx="123" cy="84" r="2" fill="#fff" />
             <path
-              d="M88 108 Q95 113 100 108 Q106 103 112 109"
+              d="M88 110 Q95 115 100 110 Q106 105 112 111"
               fill="none"
               stroke="#2b2d42"
               strokeWidth="3"
@@ -265,19 +286,18 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
           <g>
             <path d="M64 74 L84 74" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
             <path d="M116 74 L136 74" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
-            {/* Blank dot eyes */}
             <circle cx="75" cy="87" r="3.5" fill="#2b2d42" />
             <circle cx="125" cy="87" r="3.5" fill="#2b2d42" />
-            <path d="M90 110 Q100 104 110 110" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
+            <path d="M90 111 Q100 106 110 111" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
           </g>
         )}
 
         {expression === 'crying_laughing' && (
           <g>
-            <path d="M65 86 Q75 78 85 86" fill="none" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M115 86 Q125 78 135 86" fill="none" stroke="#2b2d42" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M65 86 Q75 78 85 86" fill="none" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M115 86 Q125 78 135 86" fill="none" stroke="#2b2d42" strokeWidth="3.2" strokeLinecap="round" />
             <path
-              d="M86 104 Q100 118 114 104 Z"
+              d="M86 106 Q100 119 114 106 Z"
               fill="#ff6b6b"
               stroke="#2b2d42"
               strokeWidth="2.8"
@@ -289,29 +309,37 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
           <g>
             <path d="M65 73 Q75 69 84 73" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
             <path d="M116 73 Q125 69 135 73" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="75" cy="86" r="6.5" fill="#2b2d42" className="chibi-eye" />
-            <circle cx="125" cy="86" r="6.5" fill="#2b2d42" className="chibi-eye" />
-            <circle cx="73" cy="84" r="2.2" fill="#fff" />
-            <circle cx="123" cy="84" r="2.2" fill="#fff" />
-            <path d="M90 106 Q100 114 110 106" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="75" cy="86" r="6" fill="#2b2d42" className="chibi-eye" />
+            <circle cx="125" cy="86" r="6" fill="#2b2d42" className="chibi-eye" />
+            <circle cx="73" cy="84" r="2" fill="#fff" />
+            <circle cx="123" cy="84" r="2" fill="#fff" />
+            <path d="M90 108 Q100 115 110 108" fill="none" stroke="#2b2d42" strokeWidth="3" strokeLinecap="round" />
           </g>
         )}
 
         {expression === 'happy' && (
           <g>
-            <path d="M65 86 Q75 74 85 86" fill="none" stroke="#2b2d42" strokeWidth="4" strokeLinecap="round" />
-            <path d="M115 86 Q125 74 135 86" fill="none" stroke="#2b2d42" strokeWidth="4" strokeLinecap="round" />
+            <path d="M65 86 Q75 75 85 86" fill="none" stroke="#2b2d42" strokeWidth="3.8" strokeLinecap="round" />
+            <path d="M115 86 Q125 75 135 86" fill="none" stroke="#2b2d42" strokeWidth="3.8" strokeLinecap="round" />
             <path
-              d="M85 103 Q100 120 115 103 Z"
+              d="M85 105 Q100 121 115 105 Z"
               fill="#ff6b6b"
               stroke="#2b2d42"
               strokeWidth="3"
             />
-            {/* Sparkles */}
             <path d="M32 48 L36 38 L40 48 L50 52 L40 56 L36 66 L32 56 L22 52 Z" fill="#ffd166" />
             <path d="M164 42 L167 34 L170 42 L178 45 L170 48 L167 56 L164 48 L156 45 Z" fill="#ffd166" />
           </g>
         )}
+
+        {/* Signature Round Black-Rimmed Glasses (matching Boss Kwon's meme photo) */}
+        <g fill="none" stroke="#1e293b" strokeWidth="3.5">
+          <circle cx="75" cy="86" r="15.5" fill="#ffffff" fillOpacity="0.12" />
+          <circle cx="125" cy="86" r="15.5" fill="#ffffff" fillOpacity="0.12" />
+          <path d="M90.5 85 Q100 81 109.5 85" strokeLinecap="round" />
+          <line x1="47" y1="81" x2="59.5" y2="85" strokeLinecap="round" />
+          <line x1="153" y1="81" x2="140.5" y2="85" strokeLinecap="round" />
+        </g>
 
         {/* Sweat Drop */}
         {showSweat && (
@@ -327,8 +355,8 @@ export const ChibiBoss: React.FC<ChibiBossProps> = ({
         {/* Meme Tears */}
         {showTears && (
           <g>
-            <path d="M62 90 Q54 102 58 112" fill="none" stroke="#4ea8de" strokeWidth="5" strokeLinecap="round" />
-            <path d="M138 90 Q146 102 142 112" fill="none" stroke="#4ea8de" strokeWidth="5" strokeLinecap="round" />
+            <path d="M62 94 Q54 106 58 116" fill="none" stroke="#4ea8de" strokeWidth="5" strokeLinecap="round" />
+            <path d="M138 94 Q146 106 142 116" fill="none" stroke="#4ea8de" strokeWidth="5" strokeLinecap="round" />
           </g>
         )}
       </svg>
