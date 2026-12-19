@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #fffdf7;
+  --bg-pastel-mint: #e6f9f4;
+  --bg-pastel-blue: #eaf4fc;
+  --bg-pastel-yellow: #fff8dc;
+  --bg-pastel-pink: #ffeaf0;
+  --accent-mint: #2ec4b6;
+  --accent-coral: #ff6b6b;
+  --accent-orange: #ff9f1c;
+  --accent-yellow: #ffd166;
+  --accent-blue: #4ea8de;
+  --text-dark: #2b2d42;
+  --text-muted: #5c677d;
+  --card-border: #2b2d42;
+  --shadow-pop: 4px 4px 0px #2b2d42;
+  --shadow-pop-lg: 6px 6px 0px #2b2d42;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(#d8f3dc 1.5px, transparent 1.5px),
+    radial-gradient(#ffd6e0 1.5px, #fffdf7 1.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+  color: var(--text-dark);
+  font-family: 'Be Vietnam Pro', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Fredoka', 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.pop-card {
+  background: #ffffff;
+  border: 3px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-pop);
+}
+
+.pop-card-lg {
+  background: #ffffff;
+  border: 3px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-pop-lg);
+}
+
+.pop-btn {
+  border: 3px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0px var(--card-border);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pop-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--card-border);
+}
+
+.pop-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--card-border);
+}
+
+.pop-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-6px, 3px) rotate(-0.8deg); }
+  30% { transform: translate(6px, -4px) rotate(0.8deg); }
+  45% { transform: translate(-5px, -2px) rotate(-0.5deg); }
+  60% { transform: translate(5px, 3px) rotate(0.5deg); }
+  75% { transform: translate(-3px, 1px) rotate(-0.3deg); }
+}
+
+.animate-shake {
+  animation: screen-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.animate-float {
+  animation: float-slow 3s ease-in-out infinite;
+}
+
+@keyframes phone-vibrate {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(8deg); }
+}
+
+.animate-vibrate {
+  animation: phone-vibrate 0.35s linear infinite;
+}
+
+@keyframes chibi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+.chibi-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chibi-blink 3.6s infinite;
+}
+
+@keyframes sweat-drop {
+  0% { transform: translateY(0px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+
+.animate-sweat {
+  animation: sweat-drop 1.2s ease-in infinite;
+}
