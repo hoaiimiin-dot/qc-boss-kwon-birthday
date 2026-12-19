@@ -5,6 +5,7 @@ import { SCENE_01_DATA } from '../../data/storyData';
 import { ChibiBoss } from '../ChibiBoss';
 import { MemePopup } from '../MemePopup';
 import { audioManager } from '../../audio/AudioManager';
+import bossSticker from '../../assets/boss-kwon-sticker.jpg';
 
 interface Scene01Props {
   onNext: () => void;
@@ -80,6 +81,21 @@ export const Scene01Demoted: React.FC<Scene01Props> = ({ onNext, onTriggerShake 
               holdingCoffee={step === 'intro'}
               size={175}
             />
+            <motion.div
+              initial={{ rotate: 6, scale: 0.9 }}
+              animate={{ rotate: [4, -4, 4], scale: 1 }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="hidden sm:flex flex-col items-center pop-card p-1.5 bg-white"
+            >
+              <img
+                src={bossSticker}
+                alt="Boss Kwon"
+                className="w-24 h-28 object-cover rounded-xl"
+              />
+              <span className="text-[10px] font-extrabold text-[#ff6b6b] mt-1">
+                ★ BOSS KWON ★
+              </span>
+            </motion.div>
           </div>
 
           {/* Desk */}

@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { RotateCcw, Cake, Heart } from 'lucide-react';
 import { SCENE_09_DATA } from '../../data/storyData';
-import { ChibiBoss } from '../ChibiBoss';
 import { ChibiStaff } from '../ChibiStaff';
 import { audioManager } from '../../audio/AudioManager';
+import bossSticker from '../../assets/boss-kwon-sticker.jpg';
 
 interface Scene09Props {
   onReplay: () => void;
@@ -59,19 +59,30 @@ export const Scene09Birthday: React.FC<Scene09Props> = ({ onReplay }) => {
           </p>
         </motion.div>
 
-        {/* Party Stage: Cake + Boss + QC Staff */}
+        {/* Party Stage: Cake + Boss Sticker + QC Staff */}
         <div className="flex flex-wrap items-end justify-center gap-2 sm:gap-4 my-1">
-          <ChibiStaff variant="glasses" mood="cheer" size={82} />
-          <ChibiStaff variant="ponytail" mood="cheer" size={82} />
+          <ChibiStaff variant="glasses" mood="cheer" size={80} />
+          <ChibiStaff variant="ponytail" mood="cheer" size={80} />
           <div className="flex flex-col items-center">
-            <ChibiBoss expression="happy" isNewEmployee={false} size={160} />
-            {/* Cute SVG Birthday Cake */}
+            <motion.div
+              initial={{ scale: 0.7, rotate: -6 }}
+              animate={{ scale: 1, rotate: [-2, 2, -2] }}
+              transition={{ rotate: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.45 } }}
+              className="pop-card p-2 bg-white mb-1"
+            >
+              <img
+                src={bossSticker}
+                alt="Happy Birthday Boss Kwon"
+                className="w-36 h-44 sm:w-44 sm:h-52 object-cover rounded-xl"
+              />
+            </motion.div>
+            {/* Cute Birthday Cake */}
             <div className="text-4xl sm:text-5xl -mt-3 animate-float select-none" aria-label="Birthday Cake">
               🎂
             </div>
           </div>
-          <ChibiStaff variant="cap" mood="cheer" size={82} />
-          <ChibiStaff variant="party" mood="cheer" size={82} />
+          <ChibiStaff variant="cap" mood="cheer" size={80} />
+          <ChibiStaff variant="party" mood="cheer" size={80} />
         </div>
 
         {/* Heartfelt Bilingual Wishes */}
