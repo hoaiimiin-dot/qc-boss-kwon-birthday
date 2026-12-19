@@ -232,6 +232,9 @@ export const InteractiveChoiceScene: React.FC<InteractiveChoiceSceneProps> = ({
             </div>
 
             {/* 4 Choice Cards */}
+            <div className="text-xs sm:text-sm font-bold text-[#eb5e82] bg-[#fff0f4] px-4 py-1.5 rounded-full border border-[#ffc2d1]">
+              👆 Chọn 1 phương án bên dưới để tiếp tục / 아래 항목 중 하나를 선택해 주세요!
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
               {choices.map((choice) => (
                 <button

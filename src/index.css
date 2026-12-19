@@ -28,10 +28,10 @@ body {
   padding: 0;
   background-color: var(--bg-cream);
   background-image:
-    radial-gradient(#d8f3dc 1.5px, transparent 1.5px),
-    radial-gradient(#ffd6e0 1.5px, #fffdf7 1.5px);
-  background-size: 36px 36px;
-  background-position: 0 0, 18px 18px;
+    radial-gradient(circle at 12% 18%, rgba(255, 224, 233, 0.72), transparent 40%),
+    radial-gradient(circle at 88% 15%, rgba(216, 238, 255, 0.8), transparent 42%),
+    radial-gradient(circle at 80% 88%, rgba(212, 245, 233, 0.75), transparent 45%),
+    radial-gradient(circle at 18% 85%, rgba(255, 243, 196, 0.78), transparent 45%);
   color: var(--text-dark);
   font-family: 'Be Vietnam Pro', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -39,7 +39,21 @@ body {
 }
 
 .font-display {
-  font-family: 'Fredoka', 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+  font-family: 'Jua', 'Fredoka', 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+}
+
+.polaroid-frame {
+  background: #ffffff;
+  padding: 10px 10px 20px;
+  border-radius: 18px;
+  border: 2.5px solid rgba(45, 42, 50, 0.14);
+  box-shadow: 0 14px 32px rgba(45, 42, 50, 0.14);
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.02);
 }
 
 .font-mono-code {

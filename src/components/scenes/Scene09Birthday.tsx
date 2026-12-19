@@ -66,15 +66,18 @@ export const Scene09Birthday: React.FC<Scene09Props> = ({ onReplay }) => {
           <div className="flex flex-col items-center">
             <motion.div
               initial={{ scale: 0.7, rotate: -6 }}
-              animate={{ scale: 1, rotate: [-2, 2, -2] }}
-              transition={{ rotate: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.45 } }}
-              className="pop-card p-2 bg-white mb-1"
+              animate={{ scale: 1, rotate: [-2, 1.5, -2] }}
+              transition={{ rotate: { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.45 } }}
+              className="polaroid-frame mb-1"
             >
               <img
                 src={bossSticker}
                 alt="Happy Birthday Boss Kwon"
                 className="w-36 h-44 sm:w-44 sm:h-52 object-cover rounded-xl"
               />
+              <div className="text-[11px] font-extrabold text-[#eb5e82] mt-1.5">
+                💗 권 팀장님 생신 축하해요!
+              </div>
             </motion.div>
             {/* Cute Birthday Cake */}
             <div className="text-4xl sm:text-5xl -mt-3 animate-float select-none" aria-label="Birthday Cake">
